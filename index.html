@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d0f10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HYBRID 12">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<title>HYBRID 12 · Gabriel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0f10;
+  --bg2:#15181a;
+  --card:#181c1e;
+  --card2:#1f2427;
+  --line:#2a3033;
+  --txt:#eef2f1;
+  --muted:#8b9698;
+  --acc:#d6ff3f;        /* lima atlético */
+  --acc2:#ffb43f;       /* âmbar */
+  --forca:#ffb43f;
+  --hyrox:#d6ff3f;
+  --corrida:#5bd6ff;
+  --canelite:#ff7a8a;
+  --ok:#3ad17e;
+  --radius:16px;
+  --maxw:760px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--txt);font-family:'Manrope',sans-serif;font-size:16px;line-height:1.45}
+body{padding-bottom:90px;background:
+  radial-gradient(900px 500px at 100% -10%, rgba(214,255,63,.06), transparent 60%),
+  radial-gradient(700px 400px at -10% 10%, rgba(255,180,63,.05), transparent 55%),
+  var(--bg);
+  background-attachment:fixed;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 14px}
+h1,h2,h3,.cond{font-family:'Barlow Condensed',sans-serif;letter-spacing:.02em;text-transform:uppercase}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:30;background:rgba(13,15,16,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.head-in{max-width:var(--maxw);margin:0 auto;padding:14px 16px 10px}
+.brand{display:flex;align-items:baseline;gap:10px;justify-content:space-between}
+.logo{font-family:'Barlow Condensed';font-weight:700;font-size:30px;line-height:.9;letter-spacing:.04em}
+.logo b{color:var(--acc)}
+.logo small{display:block;font-family:'Manrope';font-weight:600;font-size:10px;letter-spacing:.32em;color:var(--muted);text-transform:uppercase;margin-top:3px}
+.headstat{text-align:right;font-family:'Barlow Condensed';font-weight:600}
+.headstat .big{font-size:26px;color:var(--acc);line-height:1}
+.headstat .lbl{font-family:'Manrope';font-size:9px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.gbar{height:6px;background:var(--bg2);border-radius:6px;overflow:hidden;margin-top:12px;border:1px solid var(--line)}
+.gbar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:6px;transition:width .5s ease}
+
+/* PHASE TABS */
+.phases{display:flex;gap:6px;overflow-x:auto;padding:12px 14px 4px;scrollbar-width:none}
+.phases::-webkit-scrollbar{display:none}
+.phase-pill{flex:0 0 auto;font-family:'Barlow Condensed';font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:30px;white-space:nowrap}
+.phase-pill b{color:var(--txt)}
+
+/* WEEK CARD */
+.week{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin:12px 0;overflow:hidden}
+.week-head{display:flex;align-items:center;gap:12px;padding:14px 15px;cursor:pointer;user-select:none}
+.wnum{font-family:'Barlow Condensed';font-weight:700;font-size:34px;line-height:.8;color:var(--acc);min-width:44px}
+.winfo{flex:1;min-width:0}
+.winfo .wt{font-family:'Barlow Condensed';font-weight:600;font-size:20px;letter-spacing:.02em}
+.winfo .wp{font-size:11px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:1px}
+.wprog{text-align:right;font-family:'Barlow Condensed';font-weight:600;font-size:15px;color:var(--muted)}
+.wprog b{color:var(--acc)}
+.wbar{height:4px;background:var(--bg2);border-radius:4px;overflow:hidden;margin-top:5px;width:64px}
+.wbar > i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+.chev{color:var(--muted);transition:transform .3s;font-size:18px}
+.week.open .chev{transform:rotate(180deg)}
+.days{display:none;padding:0 11px 11px}
+.week.open .days{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1}}
+
+/* DAY CARD */
+.day{background:var(--card2);border:1px solid var(--line);border-radius:13px;margin:9px 0;overflow:hidden;transition:border-color .25s}
+.day.done{border-color:rgba(58,209,126,.5)}
+.day-head{display:flex;align-items:center;gap:12px;padding:13px 13px;cursor:pointer}
+.chk{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-size:15px;color:transparent;transition:.2s}
+.day.done .chk{background:var(--ok);border-color:var(--ok);color:#06210f}
+.dnames{flex:1;min-width:0}
+.dday{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.dname{font-family:'Barlow Condensed';font-weight:600;font-size:18px;line-height:1.05;margin-top:1px}
+.dtags{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+.tag{font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:20px;border:1px solid}
+.tag.f{color:var(--forca);border-color:rgba(255,180,63,.4);background:rgba(255,180,63,.08)}
+.tag.h{color:var(--hyrox);border-color:rgba(214,255,63,.35);background:rgba(214,255,63,.07)}
+.tag.c{color:var(--corrida);border-color:rgba(91,214,255,.35);background:rgba(91,214,255,.07)}
+.dmeta{text-align:right;flex:0 0 auto}
+.ddur{font-family:'Barlow Condensed';font-weight:600;font-size:15px;color:var(--muted)}
+.dchev{color:var(--muted);font-size:14px;transition:transform .3s;display:block;margin-top:3px}
+.day.open .dchev{transform:rotate(180deg)}
+.dbody{display:none;padding:2px 13px 14px;border-top:1px solid var(--line)}
+.day.open .dbody{display:block}
+
+.blk{margin-top:14px}
+.blk-t{font-family:'Barlow Condensed';font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.dot.obj{background:#fff}.dot.aq{background:#7fd0ff}.dot.f{background:var(--forca)}.dot.h{background:var(--hyrox)}.dot.c{background:var(--corrida)}.dot.ca{background:var(--canelite)}.dot.de{background:#9aa}.dot.me{background:#c9a}.dot.ob{background:var(--muted)}
+.blk p{color:#d7dedd;font-size:14px;white-space:pre-line}
+.blk.obj p{color:var(--txt);font-style:italic}
+.blk ul{list-style:none;margin-top:2px}
+.blk li{position:relative;padding-left:16px;margin:5px 0;font-size:14px;color:#d7dedd}
+.blk li:before{content:"";position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--line)}
+.blk li b{color:var(--txt)}
+
+/* NOTES */
+.notes{margin-top:16px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.notes-t{font-family:'Barlow Condensed';font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.ngrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.fld label{display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.fld input,.fld textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:9px;color:var(--txt);font-family:'Manrope';font-size:14px;padding:9px 10px;outline:none}
+.fld input:focus,.fld textarea:focus{border-color:var(--acc)}
+.fld.full{grid-column:1/-1}
+.fld textarea{resize:vertical;min-height:54px}
+.saved{font-size:11px;color:var(--ok);opacity:0;transition:.3s;margin-top:8px;text-align:right}
+.saved.show{opacity:1}
+
+.done-btn{margin-top:14px;width:100%;padding:13px;border:none;border-radius:11px;font-family:'Barlow Condensed';font-weight:700;font-size:16px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;background:var(--acc);color:#10160a;transition:.2s}
+.day.done .done-btn{background:transparent;border:1px solid var(--line);color:var(--muted)}
+
+/* FOOTER BAR */
+.fab{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(13,15,16,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:11px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.fab .left{font-family:'Barlow Condensed';font-weight:600}
+.fab .left .n{font-size:22px;color:var(--acc);line-height:1}
+.fab .left .l{font-family:'Manrope';font-size:9px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.reset{background:transparent;border:1px solid var(--line);color:var(--muted);font-family:'Barlow Condensed';font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:9px 16px;border-radius:30px;cursor:pointer}
+.reset:active{border-color:var(--canelite);color:var(--canelite)}
+.fab-right{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.btn-io{background:transparent;border:1px solid var(--line);color:var(--muted);font-family:'Barlow Condensed';font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-radius:30px;cursor:pointer;white-space:nowrap}
+.btn-io.exp:active{border-color:var(--acc);color:var(--acc)}
+.btn-io.imp:active{border-color:var(--acc2);color:var(--acc2)}
+
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);padding:8px 16px 0}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
+
+.pain-guide{background:rgba(255,122,138,.07);border:1px solid rgba(255,122,138,.3);border-radius:12px;padding:12px 13px;margin:12px 0}
+.pain-guide .blk-t{color:var(--canelite)}
+.pain-guide p{font-size:13px}
+
+@media (max-width:420px){
+  .logo{font-size:26px}.wnum{font-size:30px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-in">
+    <div class="brand">
+      <div class="logo">HYBRID<b>·</b>12<small>Hyrox · Força · Corrida — Gabriel</small></div>
+      <div class="headstat"><div class="big" id="gpct">0%</div><div class="lbl">Concluído</div></div>
+    </div>
+    <div class="gbar"><i id="gbar"></i></div>
+  </div>
+  <div class="phases" id="phases"></div>
+  <div class="legend">
+    <span><i style="background:var(--forca)"></i>Força</span>
+    <span><i style="background:var(--hyrox)"></i>Hyrox</span>
+    <span><i style="background:var(--corrida)"></i>Corrida</span>
+    <span><i style="background:var(--canelite)"></i>Canelite</span>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<div class="fab">
+  <div class="left"><span class="n" id="fabn">0/60</span><div class="l">Treinos feitos</div></div>
+  <div class="fab-right">
+    <button class="btn-io exp" onclick="exportData()">↓ Exportar</button>
+    <button class="btn-io imp" onclick="importData()">↑ Importar</button>
+    <button class="reset" onclick="resetAll()">Resetar</button>
+  </div>
+</div>
+<input type="file" id="importFile" accept=".json" style="display:none" onchange="handleImport(this)">
+
+<script>
+/* =========================================================
+   PLANO HÍBRIDO 12 SEMANAS — dados
+   Estrutura semanal fixa (5 dias):
+   SEG Força A (Inferiores)+Canelite | TER Hyrox metcon |
+   QUA Corrida Z2 + Força B (Superiores) | SEX Força C (Full)+Hyrox acessório |
+   SAB Hyrox Engine longo + Corrida (R2)
+   ========================================================= */
+
+// blocos reutilizáveis (variam por fase via parâmetro)
+const AQ_GERAL = "5–8 min: bike/remo leve 3 min → mobilidade tornozelo+quadril+T-spine → ativação: gato-camelo, banded glute med 2x15, dorsiflexão na parede 2x20.";
+const DESAQ = "5 min: caminhada/bike leve + respiração nasal 4-7-8 + alongamento suave panturrilha/sóleo/quadril. Anote dor da canela ao final.";
+
+// bloco canelite progressivo por fase (1=base,2=pace,3=accel,4=prime/race)
+function canelite(fase){
+  const base = [
+    "Tibial anterior (toe raise/peso no pé): 3x15–20 — alvo dorsiflexores.",
+    "Panturrilha em pé (gastrocnêmio): 3x12–15 controlado, 2s na descida.",
+    "Sóleo (sentado/joelho fletido): 3x15–20.",
+    "Isometria de apoio em uma perna (propriocepção): 3x30s/lado.",
+    "Glúteo médio (abdução em pé com banda): 2x20/lado — controle de impacto."
+  ];
+  if(fase>=2) base.push("Hops controlados / pogos baixos: 3x20s (introdução de impacto leve — só se dor ≤3/10).");
+  if(fase>=3) base.push("Saltos/pliometria leve: 3x6 (box step-down + landing control) — progressão de impacto.");
+  if(fase===4) return ["Manutenção: tibial 2x15, panturrilha+sóleo 2x12, glúteo médio 2x15 — volume reduzido (taper)."];
+  return base;
+}
+
+const PAIN = "ESCALA DE DOR (canela): 0–3 = pode treinar normal. 4–5 = reduza volume de corrida/saltos pela metade e troque impacto por remo/ski/bike. ≥6 ou dor que piora ao acordar / dói ao toque em ponto específico do osso = PARE corrida e saltos, só baixo impacto + reforço, e avalie fisioterapia. Regra de ouro: dor não deve ultrapassar 3/10 durante, nem piorar nas 24h seguintes.";
+
+// gera Força A (inferiores) por fase
+function forcaA(f){
+  const map={
+    1:{rep:"8–12",rpe:"6–7",extra:"Semana base: foco técnica e amplitude."},
+    2:{rep:"6–10",rpe:"7–8",extra:"Suba carga ~2,5–5%; mantenha 1–2 reps na reserva."},
+    3:{rep:"5–8 (principais) / 8–12 (acessórios)",rpe:"7–8",extra:"Principais pesados; -1 série nos acessórios p/ ceder à fase de intensificação Hyrox."},
+    4:{rep:"6–8",rpe:"5–6",extra:"Manutenção/taper: tire 1 série de tudo, mantenha intensidade moderada."}
+  }[f];
+  return `Agachamento livre 4x${map.rep}\nTerra romeno (RDL) 3x8–10\nLeg press 3x10–12\nMesa flexora 3x10–12\nPanturrilha em pé 4x12–15\nAbdução de quadril (máquina) 3x15 [glúteo médio]\nPrancha + dead bug 3x40s [core anti-extensão]\nRPE alvo ${map.rpe} · descanso 90–150s principais / 60s acessórios.\n${map.extra}\n(Sem afundo/passada e sem agachamento frontal — por preferência; padrão de lunge fica no condicionamento Hyrox.)`;
+}
+function forcaB(f){
+  const map={1:{rep:"8–12",rpe:"6–7"},2:{rep:"6–10",rpe:"7–8"},3:{rep:"6–8",rpe:"7–8"},4:{rep:"8–10",rpe:"5–6"}}[f];
+  return `Supino reto 4x${map.rep}\nRemada curvada/máquina 4x8–10\nDesenvolvimento halteres 3x8–10\nPuxada alta (ou barra fixa) 3x8–10\nElevação lateral 3x12–15\nRosca direta 3x10–12 / Tríceps corda 3x10–12 (bi-set)\nFace pull 3x15 [deltoide posterior]\nRPE ${map.rpe} · descanso 75–90s. ${f===4?'Taper: -1 série geral.':f===3?'-1 série nos acessórios.':''}`;
+}
+function forcaC(f){
+  const map={1:{rpe:"6–7"},2:{rpe:"7–8"},3:{rpe:"7–8"},4:{rpe:"5–6"}}[f];
+  return `Terra (convencional ou trap-bar) 3x5–6\nSupino inclinado halteres 3x8–10\nRemada unilateral halter 3x8–10/lado\nElevação pélvica (hip thrust) 3x8–10 [glúteo]\nDesenvolvimento militar / push press 3x6–8 [transfer Hyrox]\nPanturrilha sentada 3x12–15 [sóleo]\nRPE ${map.rpe} · descanso 90–120s. Mantém ~40 min p/ caber o acessório Hyrox no mesmo dia.`;
+}
+
+const PLANO = {
+phases:[
+  {t:"Fase 1 · Adaptação / Base",w:"1–4"},
+  {t:"Fase 2 · Desenvolvimento / Pace",w:"5–8"},
+  {t:"Fase 3 · Intensificação / Accelerate",w:"9–10"},
+  {t:"Fase 4 · Consolidação / Prime + Teste",w:"11–12"}
+],
+weeks:[
+/* ---------- SEMANA 1 ---------- */
+{n:1,fase:1,titulo:"Base 1.1 · Entrada + Benchmarks",sub:"Adaptação / Base",dias:[
+  {dia:"Segunda",nome:"Força A — Inferiores",dur:"~80 min",tags:["f"],
+   obj:"Reconstruir base de força de pernas com baixo impacto e proteger a canela.",
+   aq:AQ_GERAL, f:forcaA(1), ca:canelite(1), de:DESAQ,
+   me:"Carga e RPE por exercício · dor da canela (0–10) · descanso.",
+   ob:"Semana 1 é técnica: não buscar PR. Tempo total ≤80 min."},
+  {dia:"Terça",nome:"Hyrox Complete — Motor + Carga",dur:"~55 min",tags:["h"],
+   obj:"Familiarizar com formato Hyrox sem corrida de impacto (poupa canela).",
+   aq:"3 min remo + 2 voltas: 5 KB swing leve, 10 air squat, 10 WB.",
+   h:"4 RFT (rounds for time):\n• 500 m remo\n• 15 levantamento terra com KB (2x24 kg)\n• 20 wall ball (6–9 kg)\n• 100 m farmer carry (2x24 kg)\nNotas: pace constante no remo · KB DL pesado mas 1 série só · wall ball sem parar · farmer pode subir carga.\n(Substituí a corrida por remo nesta fase para reduzir impacto na canela.)",
+   ca:["Pós-treino: tibial 3x15 + sóleo 3x15 (curto)."], de:DESAQ,
+   me:"Tempo total · pace remo · carga KB/WB/farmer · dor canela.",
+   ob:"Adaptado de Hyrox PRO 1.1. Alvo ~20–28 min de trabalho."},
+  {dia:"Quarta",nome:"Corrida Z2 + Força B — Superiores",dur:"~85 min",tags:["c","f"],
+   obj:"Reintroduzir corrida em dose mínima e controlada + hipertrofia de superiores.",
+   aq:"Caminhada 3 min + mobilidade tornozelo; depois aquecimento de superiores 1 série leve por padrão.",
+   c:"CORRIDA Z2: 25 min contínuos em ritmo conversável (~6:00/km, FC ~70–75% máx), de preferência esteira a 1% ou piso macio. Se a canela passar de 3/10, pare e troque por 25 min de bike.",
+   f:forcaB(1), ca:["Antes de correr: ativação tibial 2x20 + panturrilha 2x15."], de:DESAQ,
+   me:"Pace e FC da corrida · dor canela durante/depois · cargas superiores.",
+   ob:"Corrida é a variável mais sensível à canelite — começa curta de propósito."},
+  {dia:"Sexta",nome:"Força C — Full Body + Acessório Hyrox",dur:"~80 min",tags:["f","h"],
+   obj:"Força global + transfer específico (sled, carga, empurrar).",
+   aq:AQ_GERAL, f:forcaC(1),
+   h:"ACESSÓRIO HYROX (15–18 min, qualidade):\n4x:\n• 25 m sled push (carga moderada)\n• 12 kettlebell swing (24 kg)\n• 50 m farmer carry\n• descanso 60–90s\nFoco em técnica de sled e postura na carga.",
+   ca:["Sóleo sentado 3x15 + tibial 3x15."], de:DESAQ,
+   me:"Cargas · carga do sled · RPE · dor canela.",
+   ob:"Mantenha a força ~40 min para o acessório caber sem estourar 80 min."},
+  {dia:"Sábado",nome:"Hyrox Engine + Corrida leve",dur:"~70 min",tags:["h","c"],
+   obj:"Base aeróbica longa de baixo impacto (motor).",
+   aq:"Mobilidade geral 5 min.",
+   h:"MOTOR AERÓBICO (uma vez, ritmo fácil e constante):\n• 10 min remo\n• 10 min bike\n• 10 min ski\n• 10 min remo\nFC zona 2, sem buscar fôlego curto.",
+   c:"Finalização: 10 min corrida MUITO leve (trote) — só se canela ≤3/10. Caso contrário, +10 min bike.",
+   ca:["Pós: tibial 3x20 + isometria 1 perna 3x30s/lado."], de:DESAQ,
+   me:"Tempo · sensação (RPE) · pace trote · dor canela.",
+   ob:"BENCHMARK inicial (registre p/ comparar na semana 8/12): tempo de 1.000 m remo + máx flexões estritas + máx wall balls sem parar. Anote no campo de observações."},
+]},
+/* ---------- SEMANA 2 ---------- */
+{n:2,fase:1,titulo:"Base 1.2 · Volume sobe",sub:"Adaptação / Base",dias:[
+  {dia:"Segunda",nome:"Força A — Inferiores",dur:"~80 min",tags:["f"],
+   obj:"Progredir carga ~2,5–5% mantendo técnica.",
+   aq:AQ_GERAL,f:forcaA(1).replace("foco técnica e amplitude.","adicione 1 repetição ou pequena carga vs. semana 1."),ca:canelite(1),de:DESAQ,
+   me:"Cargas vs. semana 1 · RPE · dor.",ob:"Compare cargas com a semana passada no campo de carga."},
+  {dia:"Terça",nome:"Hyrox Complete — Escada",dur:"~55 min",tags:["h"],
+   obj:"Resistência muscular local em formato escada.",
+   aq:"3 min ski + ativação punho/ombro.",
+   h:"AMRAP 25 min (escada crescente 5-10-15...):\n• 5 KB deadlift (2x24) → +5 a cada rodada\n• 5 front rack lunge (2x16–20) → +5\n• 10 wall ball → +10\n• 200 m remo após cada rodada (no lugar dos 200 m corrida)\nContinue subindo a escada até zerar 25 min.",
+   ca:["Tibial 3x15 + glúteo médio 2x20."],de:DESAQ,
+   me:"Rodadas/reps atingidas · carga · dor.",
+   ob:"Adaptado de PRO 1.2. O lunge aparece aqui (estação oficial de Hyrox), não na musculação."},
+  {dia:"Quarta",nome:"Corrida Z2 + Força B",dur:"~85 min",tags:["c","f"],
+   obj:"Corrida +5 min se assintomático.",
+   aq:"Ativação tibial/panturrilha + aquecimento superiores.",
+   c:"CORRIDA Z2: 30 min conversável (só suba de 25→30 se dor ≤3/10 na semana 1). Esteira 1% ou piso macio.",
+   f:forcaB(1),ca:["Pré-corrida: tibial 2x20, panturrilha 2x15."],de:DESAQ,
+   me:"Pace/FC · dor · cargas.",ob:"Se a canela reclamou na semana 1, mantenha 25 min."},
+  {dia:"Sexta",nome:"Força C + Acessório Hyrox",dur:"~80 min",tags:["f","h"],
+   obj:"Força + carregamento/empurrar.",
+   aq:AQ_GERAL,f:forcaC(1),
+   h:"ACESSÓRIO (16 min):\n4x:\n• 25 m sled push\n• 12,5 m sled pull (só braços)\n• 60 m suitcase carry (troca de lado)\n• desc. 75s",
+   ca:["Sóleo 3x15 + tibial 3x15."],de:DESAQ,
+   me:"Cargas · sled · dor.",ob:"Suitcase carry trabalha anti-flexão lateral (transfer para corrida)."},
+  {dia:"Sábado",nome:"Hyrox Engine longo",dur:"~75 min",tags:["h","c"],
+   obj:"Motor aeróbico 50–60 min (PRO 1.2 Day5).",
+   aq:"Mobilidade 5 min.",
+   h:"MOTOR (50–55 min, ritmo fácil constante, troque a cada 5 min):\nbike → remo → ski → bike → remo → ski → ...\nNão deixar a FC sair da zona 2.",
+   c:"Trote leve 8–10 min ao final, só se canela ≤3/10.",
+   ca:["Tibial 3x20 + isometria 1 perna 3x30s."],de:DESAQ,
+   me:"Tempo · RPE · dor.",ob:"Dia mais longo da semana e o mais aeróbico. Hidrate."},
+]},
+/* ---------- SEMANA 3 ---------- */
+{n:3,fase:1,titulo:"Base 1.3 · Pico da base",sub:"Adaptação / Base",dias:[
+  {dia:"Segunda",nome:"Força A — Inferiores",dur:"~80 min",tags:["f"],
+   obj:"Maior carga da fase base.",
+   aq:AQ_GERAL,f:forcaA(1).replace("Semana base: foco técnica e amplitude.","Maior carga da fase: RPE pode chegar a 7."),ca:canelite(1),de:DESAQ,
+   me:"Cargas (pico) · RPE · dor.",ob:"É o pico de volume/carga antes do deload na semana 4."},
+  {dia:"Terça",nome:"Hyrox Complete — Wall ball/KBS",dur:"~58 min",tags:["h"],
+   obj:"Densidade e tolerância ao lactato.",
+   aq:"3 min remo + 10 WB leves + mobilidade ombro.",
+   h:"For time (descendo):\n• Wall ball 40-30-20-10\n• KB swing 18-15-12-9 (24 kg)\n• 300 m remo após cada bloco (no lugar dos 400 m corrida)\nPenalidade: cada vez que parar no wall ball = 8 burpees (sem salto, step-back).",
+   ca:["Tibial 3x15 + glúteo médio 2x20."],de:DESAQ,
+   me:"Tempo · quebras no WB · dor.",ob:"Adaptado de PRO 1.3 (corrida→remo p/ poupar canela)."},
+  {dia:"Quarta",nome:"Corrida Z2 + Força B",dur:"~88 min",tags:["c","f"],
+   obj:"Corrida 35 min se assintomático.",
+   aq:"Ativação inferior + aquecimento superiores.",
+   c:"CORRIDA Z2: 35 min conversável. Se acumular qualquer dor >3/10, fixe em 30 min.",
+   f:forcaB(1),ca:["Pré: tibial 2x20, panturrilha 2x15."],de:DESAQ,
+   me:"Pace/FC · dor · cargas.",ob:"Aumento de 10% no tempo é o teto seguro de progressão de corrida."},
+  {dia:"Sexta",nome:"Força C + Acessório Hyrox",dur:"~82 min",tags:["f","h"],
+   obj:"Força global + sprint de máquina.",
+   aq:AQ_GERAL,f:forcaC(1),
+   h:"ACESSÓRIO (16 min):\n4x:\n• 30 m sled push\n• 8 devil's press (2x16–20)\n• 10 cal bike sprint\n• desc. 90s",
+   ca:["Sóleo 3x15 + tibial 3x15."],de:DESAQ,
+   me:"Cargas · sled · dor.",ob:"Devil's press é grande transfer p/ snatch/burpee de Hyrox."},
+  {dia:"Sábado",nome:"Hyrox Engine + Run progressivo",dur:"~78 min",tags:["h","c"],
+   obj:"Motor + corrida progressiva controlada.",
+   aq:"Mobilidade 5 min.",
+   h:"MOTOR (40 min): 10 min ski / 10 bike / 10 remo / 10 ski — zona 2.",
+   c:"CORRIDA progressiva 15 min: 5 min fácil → 5 min moderado → 5 min um pouco mais forte (NÃO sprint). Só se canela ≤3/10; senão troque por 15 min bike progressivo.",
+   ca:["Tibial 3x20 + isometria 1 perna 3x30s."],de:DESAQ,
+   me:"Tempo · pace por bloco · dor.",ob:"Primeira exposição a variação de ritmo na corrida — bem suave."},
+]},
+/* ---------- SEMANA 4 ---------- */
+{n:4,fase:1,titulo:"Base 1.4 · Deload + Mini-teste",sub:"Adaptação / Base",dias:[
+  {dia:"Segunda",nome:"Força A — Deload",dur:"~65 min",tags:["f"],
+   obj:"Recuperar: reduzir volume mantendo um pouco de intensidade.",
+   aq:AQ_GERAL,f:forcaA(4),ca:canelite(1),de:DESAQ,
+   me:"Cargas (leve) · RPE ≤6 · dor.",ob:"Deload é treino também: respeite o volume menor."},
+  {dia:"Terça",nome:"Hyrox Complete — Curto",dur:"~45 min",tags:["h"],
+   obj:"Manter estímulo com volume reduzido.",
+   aq:"3 min máquina + mobilidade.",
+   h:"AMRAP 18 min (escada 3-6-9-12...):\n• KB swing (24) +3/rodada\n• headcutter/KB front squat (24) +3\n• wall ball +3\n• 10 cal sprint (máquina) ao final de cada rodada",
+   ca:["Tibial 3x15 (leve)."],de:DESAQ,
+   me:"Rodadas · dor.",ob:"Adaptado de PRO 1.4. Volume propositalmente menor."},
+  {dia:"Quarta",nome:"Corrida Z2 leve + Força B deload",dur:"~70 min",tags:["c","f"],
+   obj:"Descarregar mantendo padrão de corrida.",
+   aq:"Ativação inferior.",
+   c:"CORRIDA Z2: 25 min fácil (volta ao volume da semana 1 = deload).",
+   f:forcaB(4),ca:["Pré: tibial 2x20."],de:DESAQ,
+   me:"Pace · dor · cargas leves.",ob:"Semana de absorver as 3 anteriores."},
+  {dia:"Sexta",nome:"Força C deload + skill",dur:"~60 min",tags:["f","h"],
+   obj:"Técnica e recuperação.",
+   aq:AQ_GERAL,f:forcaC(4),
+   h:"SKILL (12 min, sem pressa): técnica de wall ball, sled push leve, transição remo→de pé. Sem cronômetro.",
+   ca:["Sóleo 2x15 + tibial 2x15."],de:DESAQ,
+   me:"Sensação · dor.",ob:"Aproveite p/ refinar técnica antes da Fase 2."},
+  {dia:"Sábado",nome:"MINI-TESTE Fim de Base",dur:"~60 min",tags:["h","c"],
+   obj:"Medir evolução da fase 1 sem fadiga excessiva.",
+   aq:"Aquecimento progressivo 8 min.",
+   h:"TESTE (registre tudo):\n1) 1.000 m remo — tempo (compare com benchmark da semana 1)\n2) descanso 5 min\n3) 2 RFT: 15 wall ball + 12 KB swing + 200 m remo — tempo",
+   c:"Corrida fácil 10 min de soltura (opcional, só se canela 0–2/10).",
+   ca:["Tibial 2x20 + isometria 1 perna 2x30s."],de:DESAQ,
+   me:"Tempo remo 1k · tempo do 2 RFT · dor · comparação com semana 1.",
+   ob:"CHECK-IN FASE 1: como está a canela? Se está ≤3/10 e estável, libera introduzir corrida em intervalos na Fase 2. Se ainda incomoda, mantenha corrida só em Z2 mais 1 semana."},
+]},
+/* ---------- SEMANA 5 ---------- */
+{n:5,fase:2,titulo:"Pace 2.5 · Ritmo entra em cena",sub:"Desenvolvimento / Pace",dias:[
+  {dia:"Segunda",nome:"Força A — Inferiores (carga sobe)",dur:"~82 min",tags:["f"],
+   obj:"Reentrar mais pesado pós-deload.",
+   aq:AQ_GERAL,f:forcaA(2),ca:canelite(2),de:DESAQ,
+   me:"Cargas · RPE 7–8 · dor.",ob:"Introduzimos pogos leves no bloco de canela — só se assintomático."},
+  {dia:"Terça",nome:"Hyrox Complete — Push + Engine",dur:"~58 min",tags:["h"],
+   obj:"Combinar empurrar e motor sob fadiga.",
+   aq:"3 min ski + flexões + mobilidade ombro.",
+   h:"For time (descendo 30-25-20-15-10):\n• cal ski\n• flexão (hand-release)\n• DB push press (2x20)\n• KB deadlift (2x24)\nRitmo: quebre as séries de propósito p/ manter qualidade.",
+   ca:["Tibial 3x15 + glúteo médio 2x20."],de:DESAQ,
+   me:"Tempo · carga · dor.",ob:"Adaptado de PRO 2.5."},
+  {dia:"Quarta",nome:"Corrida Z2 + Força B",dur:"~88 min",tags:["c","f"],
+   obj:"Base de corrida mais longa.",
+   aq:"Ativação inferior + aquecimento superiores.",
+   c:"CORRIDA Z2: 40 min conversável. Piso macio. (Teto: só suba se canela esteve ≤3/10 na fase base.)",
+   f:forcaB(2),ca:["Pré: tibial 2x20, panturrilha 2x15."],de:DESAQ,
+   me:"Pace/FC · dor · cargas.",ob:"Esse é o seu 'long run' aeróbico da fase pace."},
+  {dia:"Sexta",nome:"Força C + Acessório Hyrox",dur:"~84 min",tags:["f","h"],
+   obj:"Força + lunge carregado (estação Hyrox).",
+   aq:AQ_GERAL,f:forcaC(2),
+   h:"ACESSÓRIO (18 min):\n4x:\n• 50 m walking lunge carregado (sandbag 20 kg ou 2x16 front rack)\n• 25 m sled push pesado\n• 12 wall ball\n• desc. 90s",
+   ca:["Sóleo 3x15 + tibial 3x15."],de:DESAQ,
+   me:"Cargas · sled · dor.",ob:"Lunge carregado = transfer direto p/ a estação de lunge do Hyrox."},
+  {dia:"Sábado",nome:"Hyrox Run Interval (estreia)",dur:"~75 min",tags:["c","h"],
+   obj:"Primeira sessão de tiros de corrida — controlada para a canela.",
+   aq:"Aquecimento 10 min progressivo + 4 educativos de corrida + 2x20s pogos.",
+   c:"INTERVALADO (só se canela ≤3/10):\n6 x 400 m em ritmo controlado (um pouco mais rápido que conversável, NÃO sprint), 2 min de descanso (trote/caminhada) após cada.\nSe a canela passar de 3/10 em qualquer tiro: PARE e troque o restante por remo 6x500 m.",
+   h:"Engine curto: 8 min bike fácil de soltura.",
+   ca:["Pós: tibial 3x20 + isometria 1 perna 3x30s."],de:DESAQ,
+   me:"Splits dos 400 m · dor por tiro · pace médio.",ob:"Adaptado de PRO 2.5 (run interval). Anote o split de cada 400 m."},
+]},
+/* ---------- SEMANA 6 ---------- */
+{n:6,fase:2,titulo:"Pace 2.6 · Consistência",sub:"Desenvolvimento / Pace",dias:[
+  {dia:"Segunda",nome:"Força A — Inferiores",dur:"~82 min",tags:["f"],
+   obj:"Progressão de carga.",
+   aq:AQ_GERAL,f:forcaA(2),ca:canelite(2),de:DESAQ,
+   me:"Cargas · RPE · dor.",ob:"+ pequena carga vs. semana 5."},
+  {dia:"Terça",nome:"Hyrox Complete — Carries + Squat",dur:"~58 min",tags:["h"],
+   obj:"Carregamento pesado + agachamento sob fadiga.",
+   aq:"3 min + mobilidade quadril.",
+   h:"3 RFT:\n• 200 m farmer carry (2x24)\n• 15 KB swing (24)\n• 30 goblet squat (24)\n• 400 m remo\nMesmo peso de KB em tudo.",
+   ca:["Tibial 3x15 + glúteo médio 2x20."],de:DESAQ,
+   me:"Tempo · quebras farmer · dor.",ob:"Adaptado de PRO 2.6."},
+  {dia:"Quarta",nome:"Corrida Z2 + Força B",dur:"~88 min",tags:["c","f"],
+   obj:"Long aeróbico + pickups suaves.",
+   aq:"Ativação inferior + superiores.",
+   c:"CORRIDA: 40 min Z2 com 4 x 1 min 'pickup' (ritmo moderado, não sprint) espalhados, 3 min fácil entre eles. Só se canela ≤3/10.",
+   f:forcaB(2),ca:["Pré: tibial 2x20."],de:DESAQ,
+   me:"Pace/FC · pickups · dor.",ob:"Introduz variação de ritmo dentro do longo."},
+  {dia:"Sexta",nome:"Força C + Acessório Hyrox",dur:"~84 min",tags:["f","h"],
+   obj:"Força + sled pesado + transição.",
+   aq:AQ_GERAL,f:forcaC(2),
+   h:"ACESSÓRIO (18 min) — EMOM alternado 20 min:\n• min ímpar: 12,5 m sled push pesado\n• min par: 12 headcutter + 8 flexões\nTrabalhe ~40s, descanse o resto do minuto.",
+   ca:["Sóleo 3x15 + tibial 3x15."],de:DESAQ,
+   me:"Carga sled · reps · dor.",ob:"Densidade alta sem impacto."},
+  {dia:"Sábado",nome:"Hyrox Run Interval",dur:"~78 min",tags:["c","h"],
+   obj:"Volume de tiros sobe (canela permitindo).",
+   aq:"10 min progressivo + educativos + pogos.",
+   c:"INTERVALADO: 8 x 400 m ritmo controlado, 2 min desc. (só se canela ≤3/10; senão 8x500 m remo).\nObjetivo: manter os 8 splits parecidos — pacing, não heroísmo.",
+   h:"Engine: 8 min remo fácil.",
+   ca:["Pós: tibial 3x20 + isometria."],de:DESAQ,
+   me:"Splits · variação entre tiros · dor.",ob:"Compare a consistência dos splits com a semana 5."},
+]},
+/* ---------- SEMANA 7 ---------- */
+{n:7,fase:2,titulo:"Pace 2.7 · Específico",sub:"Desenvolvimento / Pace",dias:[
+  {dia:"Segunda",nome:"Força A — Inferiores",dur:"~82 min",tags:["f"],
+   obj:"Pico de carga da fase pace.",
+   aq:AQ_GERAL,f:forcaA(2),ca:canelite(2),de:DESAQ,
+   me:"Cargas (pico fase) · RPE · dor.",ob:"Maior carga antes do deload da semana 8."},
+  {dia:"Terça",nome:"Hyrox Complete — Compromised running sim",dur:"~60 min",tags:["h"],
+   obj:"Simular correr fatigado (com corrida curta e controlada).",
+   aq:"5 min + mobilidade.",
+   h:"3x:\n• 30/20 cal bike\n• 25 m sled push AHAP\n• 200 m corrida leve (ou 250 m remo se canela)\nDireto em 3x:\n• 30/20 cal ski\n• 20 KB deadlift (2x24)\n• 100 m farmer carry",
+   ca:["Tibial 3x15 + glúteo médio 2x20."],de:DESAQ,
+   me:"Tempo · sensação pernas na corrida · dor.",ob:"Adaptado de PRO 2.7. Corrida só se canela liberou."},
+  {dia:"Quarta",nome:"Corrida Z2 + Força B",dur:"~88 min",tags:["c","f"],
+   obj:"Long aeróbico + limiar leve.",
+   aq:"Ativação + superiores.",
+   c:"CORRIDA: 45 min com 1 bloco de 10 min em ritmo de limiar (controlado, 'difícil mas sustentável') no meio. Só se canela ≤3/10.",
+   f:forcaB(2),ca:["Pré: tibial 2x20."],de:DESAQ,
+   me:"Pace/FC · pace do bloco de limiar · dor.",ob:"Primeiro toque em limiar — não exagere."},
+  {dia:"Sexta",nome:"Força C + Acessório Hyrox",dur:"~84 min",tags:["f","h"],
+   obj:"Força + AMRAP específico.",
+   aq:AQ_GERAL,f:forcaC(2),
+   h:"ACESSÓRIO (15 min) AMRAP:\n• 15 wall ball\n• 12 DB push press (2x20)\n• 25 m sled push\nRitmo sustentável, conte rodadas.",
+   ca:["Sóleo 3x15 + tibial 3x15."],de:DESAQ,
+   me:"Rodadas · cargas · dor.",ob:""},
+  {dia:"Sábado",nome:"Hyrox Run Interval — 1.000 m",dur:"~80 min",tags:["c","h"],
+   obj:"Tiros mais longos, encontrar o pace de prova.",
+   aq:"12 min progressivo + educativos + pogos.",
+   c:"INTERVALADO: 4 x 1.000 m em ritmo-alvo de prova (~4:45–5:00/km — controlado), 2 min desc. (só se canela ≤3/10; senão 4x1.000 m remo a ritmo forte).",
+   h:"Engine: 6 min bike fácil.",
+   ca:["Pós: tibial 3x20 + isometria."],de:DESAQ,
+   me:"Splits 1.000 m · pace médio · dor.",ob:"Esses 1.000 m definem seu pace de prova realista."},
+]},
+/* ---------- SEMANA 8 ---------- */
+{n:8,fase:2,titulo:"Pace 2.8 · Deload + Teste médio",sub:"Desenvolvimento / Pace",dias:[
+  {dia:"Segunda",nome:"Força A — Deload",dur:"~65 min",tags:["f"],
+   obj:"Descarregar.",
+   aq:AQ_GERAL,f:forcaA(4),ca:canelite(2),de:DESAQ,
+   me:"Cargas leves · RPE ≤6 · dor.",ob:"Deload da fase pace."},
+  {dia:"Terça",nome:"Hyrox Complete — Curto/velocidade",dur:"~48 min",tags:["h"],
+   obj:"Velocidade com volume baixo.",
+   aq:"5 min + mobilidade.",
+   h:"5 RFT (rápido):\n• 12,5 m sled pull\n• 12 alt DB snatch (20)\n• 20 wall ball\n• 200 m remo (no lugar do ski/corrida)\nFoco em velocidade, não em arrastar.",
+   ca:["Tibial 3x15."],de:DESAQ,
+   me:"Tempo · dor.",ob:"Adaptado de PRO 2.8. Volume reduzido (deload)."},
+  {dia:"Quarta",nome:"Corrida Z2 leve + Força B deload",dur:"~70 min",tags:["c","f"],
+   obj:"Recuperar.",
+   aq:"Ativação inferior.",
+   c:"CORRIDA Z2: 30 min fácil (deload de corrida).",
+   f:forcaB(4),ca:["Pré: tibial 2x20."],de:DESAQ,
+   me:"Pace · dor · cargas leves.",ob:""},
+  {dia:"Sexta",nome:"Força C deload + skill",dur:"~60 min",tags:["f","h"],
+   obj:"Técnica e recuperação.",
+   aq:AQ_GERAL,f:forcaC(4),
+   h:"SKILL (12 min): transições sled→corrida, técnica de wall ball e snatch. Sem cronômetro.",
+   ca:["Sóleo 2x15 + tibial 2x15."],de:DESAQ,
+   me:"Sensação · dor.",ob:""},
+  {dia:"Sábado",nome:"TESTE MÉDIO Hyrox",dur:"~65 min",tags:["h","c"],
+   obj:"Medir progresso da metade do plano.",
+   aq:"Aquecimento progressivo 10 min.",
+   h:"BENCHMARK (registre):\n'Mini-Hyrox' — 4 estações em ordem de prova, com corrida/remo entre:\n• 500 m remo (buy-in)\n• 25 m sled push + 250 m remo/corrida\n• 50 m lunge carregado + 250 m\n• 30 wall ball + 250 m\n• 500 m ski (cash-out)\nTempo total.",
+   c:"Incluído acima (corrida só se canela ≤3/10).",
+   ca:["Tibial 2x20 + isometria."],de:DESAQ,
+   me:"Tempo total · splits · dor · comparação com semana 4.",
+   ob:"CHECK-IN FASE 2: comparou força (cargas), pace de 400/1.000 m e o mini-Hyrox? Canela estável? Se sim, libera Fase 3 (intensificação + saltos leves). Reavalie pace-alvo de prova com base nos 1.000 m da semana 7."},
+]},
+/* ---------- SEMANA 9 ---------- */
+{n:9,fase:3,titulo:"Accelerate 3.9 · Intensificação",sub:"Intensificação / Accelerate",dias:[
+  {dia:"Segunda",nome:"Força A — Pesada/menor volume",dur:"~75 min",tags:["f"],
+   obj:"Manter força máxima cedendo volume ao condicionamento.",
+   aq:AQ_GERAL,f:forcaA(3),ca:canelite(3),de:DESAQ,
+   me:"Cargas (pesadas) · RPE 7–8 · dor.",ob:"Saltos leves entram no bloco de canela (landing control)."},
+  {dia:"Terça",nome:"Hyrox Engine — Estações + corrida",dur:"~62 min",tags:["h","c"],
+   obj:"Específico de prova: correr e ir direto para estação.",
+   aq:"10 min progressivo + educativos.",
+   h:"5 rodadas:\n• 400 m corrida (ou 500 m remo se canela)\n• 25 reps de uma estação (rotaciona): R1 wall ball · R2 lunge carregado · R3 KB deadlift · R4 goblet squat · R5 wall ball\n• 2 min descanso",
+   c:"Embutida nos 400 m (só se canela ≤3/10).",
+   ca:["Tibial 3x15 + glúteo médio 2x20."],de:DESAQ,
+   me:"Splits corrida · tempo estações · dor.",ob:"Adaptado de PRO 3.9/3.10. Coração da especificidade Hyrox."},
+  {dia:"Quarta",nome:"Corrida intervalo + Força B",dur:"~85 min",tags:["c","f"],
+   obj:"Velocidade + manter superiores.",
+   aq:"12 min + educativos + pogos.",
+   c:"INTERVALADO: 10 x 200 m em 'build to sprint' (acelera ao longo do tiro), 90s desc. (só se canela ≤3/10; senão 10x250 m remo forte).",
+   f:forcaB(3),ca:["Pré: tibial 2x20."],de:DESAQ,
+   me:"Splits 200 m · dor · cargas.",ob:"Trabalho de turnover/velocidade. Bem técnico."},
+  {dia:"Sexta",nome:"Força C + AMRAP específico",dur:"~82 min",tags:["f","h"],
+   obj:"Força + condicionamento de prova.",
+   aq:AQ_GERAL,f:forcaC(3),
+   h:"ACESSÓRIO (16 min) — EMOM 5:00 x 3 rodadas:\n• 15/10 cal bike + 12,5 m sled push + 200 m corrida (ou remo)\n• descanso no tempo restante",
+   ca:["Sóleo 3x15 + tibial 3x15."],de:DESAQ,
+   me:"Tempo por rodada · carga · dor.",ob:"Adaptado de PRO 3.9 Day4."},
+  {dia:"Sábado",nome:"Hyrox Engine longo — específico",dur:"~85 min",tags:["h","c"],
+   obj:"Volume de prova com estações.",
+   aq:"10 min.",
+   h:"For time (partição livre, alvo ≤45 min):\n• 1.000 m ski\n• 1.000 m remo\n• 1.000 m corrida (ou +1.000 remo se canela)\n• 60 goblet squat\n• 60 KB swing\n• 40 headcutter\n• 100 m sled push",
+   c:"Corrida embutida (canela permitindo).",
+   ca:["Tibial 3x20 + isometria."],de:DESAQ,
+   me:"Tempo total · sensação · dor.",ob:"Adaptado de PRO 3.10. Maior sessão específica do plano."},
+]},
+/* ---------- SEMANA 10 ---------- */
+{n:10,fase:3,titulo:"Accelerate 3.10 · Pico de intensidade",sub:"Intensificação / Accelerate",dias:[
+  {dia:"Segunda",nome:"Força A — Pesada",dur:"~75 min",tags:["f"],
+   obj:"Último pico de força.",
+   aq:AQ_GERAL,f:forcaA(3),ca:canelite(3),de:DESAQ,
+   me:"Cargas · RPE · dor.",ob:"Depois desta semana, força vira manutenção (taper)."},
+  {dia:"Terça",nome:"Hyrox Engine — 8 rodadas",dur:"~64 min",tags:["h","c"],
+   obj:"Resistência específica em volume.",
+   aq:"10 min + educativos.",
+   h:"8 rodadas:\n• 400 m corrida (ou 500 m remo)\n• 25 reps rotacionando: WB / lunge / KB DL / goblet squat (repete 2x cada)\n• 2 min descanso",
+   c:"Embutida (canela ≤3/10).",
+   ca:["Tibial 3x15 + glúteo médio 2x20."],de:DESAQ,
+   me:"Splits · consistência · dor.",ob:"Adaptado de PRO 3.10 Day1."},
+  {dia:"Quarta",nome:"Corrida tempo + Força B",dur:"~85 min",tags:["c","f"],
+   obj:"Limiar mais longo.",
+   aq:"12 min + educativos.",
+   c:"CORRIDA: 2 x 10 min em ritmo de limiar, 3 min fácil entre eles (~30–35 min total c/ aquecimento). Só se canela ≤3/10; senão remo 2x10 min forte.",
+   f:forcaB(3),ca:["Pré: tibial 2x20."],de:DESAQ,
+   me:"Pace limiar · FC · dor.",ob:"Constrói resistência ao ritmo de prova."},
+  {dia:"Sexta",nome:"Força C + Sprint específico",dur:"~82 min",tags:["f","h"],
+   obj:"Força + potência.",
+   aq:AQ_GERAL,f:forcaC(3),
+   h:"ACESSÓRIO (16 min):\n5 rodadas:\n• 15 cal bike + 10 step-up box (sem salto) + 30 wall ball + 15 cal bike\n• 1 min descanso",
+   ca:["Sóleo 3x15 + tibial 3x15."],de:DESAQ,
+   me:"Tempo · carga · dor.",ob:"Adaptado de PRO 3.10. Step-up no lugar de salto p/ poupar canela."},
+  {dia:"Sábado",nome:"Hyrox Run Interval — 6x400 forte",dur:"~78 min",tags:["c","h"],
+   obj:"Achar o teto de velocidade antes do taper.",
+   aq:"12 min + educativos + pogos.",
+   c:"INTERVALADO: 6 x 400 m forte (não 100% sprint, mas comprometido), 2 min desc. (só se canela ≤3/10; senão 6x500 m remo forte).",
+   h:"4 RFT curto: 25 m sled push + 40 lunge carregado (sandbag).",
+   ca:["Tibial 3x20 + isometria."],de:DESAQ,
+   me:"Splits · onde caiu o pace · dor.",ob:"Adaptado de PRO 3.10. Última sessão dura de corrida antes do prime."},
+]},
+/* ---------- SEMANA 11 ---------- */
+{n:11,fase:4,titulo:"Prime 4.11 · Afinar",sub:"Consolidação / Prime",dias:[
+  {dia:"Segunda",nome:"Força A — Manutenção",dur:"~60 min",tags:["f"],
+   obj:"Manter força com baixa fadiga.",
+   aq:AQ_GERAL,f:forcaA(4),ca:canelite(4),de:DESAQ,
+   me:"Cargas (moderadas) · RPE ≤6 · dor.",ob:"Taper: volume baixo, intensidade preservada, frescor é prioridade."},
+  {dia:"Terça",nome:"Hyrox Complete — feel de prova",dur:"~55 min",tags:["h","c"],
+   obj:"Ensaio em ritmo de prova, fresco.",
+   aq:"10 min progressivo.",
+   h:"5 rodadas:\n• 800 m corrida (ou 800 m remo) em pace de prova\n• 1 estação Hyrox à escolha (em ordem de prova): wall ball, lunge, sled, farmer, ski\nFoco: sensação de prova, não tempo máximo.",
+   c:"Embutida (canela ≤3/10).",
+   ca:["Manutenção: tibial 2x15."],de:DESAQ,
+   me:"Pace por rodada · sensação · dor.",ob:"Adaptado de PRO 4.11. Ensaio de transições corrida→estação."},
+  {dia:"Quarta",nome:"Corrida pickups + Força B leve",dur:"~70 min",tags:["c","f"],
+   obj:"Manter motor, sem fadigar.",
+   aq:"10 min + educativos.",
+   c:"CORRIDA: 35 min fácil com 6 x 1 min pickup (moderado), 2 min fácil entre. Só se canela ≤3/10.",
+   f:forcaB(4),ca:["Pré: tibial 2x15."],de:DESAQ,
+   me:"Pace · pickups · dor.",ob:"Recuperação ativa de qualidade."},
+  {dia:"Sexta",nome:"Força C leve + AMRAP curto",dur:"~58 min",tags:["f","h"],
+   obj:"Estímulo leve, manter sensação.",
+   aq:AQ_GERAL,f:forcaC(4),
+   h:"ACESSÓRIO (12 min) AMRAP:\n• 25 m sled push (moderado)\n• 500 m remo\n• 20 wall ball\nRitmo controlado.",
+   ca:["Sóleo 2x15 + tibial 2x15."],de:DESAQ,
+   me:"Rodadas · dor.",ob:"Adaptado de PRO 4.11. Tudo deve parecer 'fácil-moderado'."},
+  {dia:"Sábado",nome:"Corrida pace de prova",dur:"~50 min",tags:["c","h"],
+   obj:"Calibrar pace-alvo bem descansado.",
+   aq:"10 min progressivo + educativos.",
+   c:"4 x 800 m em pace de prova exato, 2 min desc. (só se canela ≤3/10; senão 4x800 m remo no esforço-alvo). Devem parecer controlados.",
+   h:"Soltura 5 min bike.",
+   ca:["Tibial 2x20 + isometria."],de:DESAQ,
+   me:"Splits 800 m · pace · dor.",ob:"Confirma o pace que você vai usar na simulação da semana 12."},
+]},
+/* ---------- SEMANA 12 ---------- */
+{n:12,fase:4,titulo:"Race 5.12 · Simulação + Teste final",sub:"Consolidação / Teste",dias:[
+  {dia:"Segunda",nome:"Força A — Soltura",dur:"~45 min",tags:["f"],
+   obj:"Mobilizar sem fadigar.",
+   aq:AQ_GERAL,f:"Agachamento 2x6 leve · RDL 2x8 leve · panturrilha 2x12 · abdução 2x15 · core 2x40s. RPE 5. Só lubrificar as articulações.",ca:canelite(4),de:DESAQ,
+   me:"Sensação · dor.",ob:"Semana de pico de frescor. Nada deve cansar."},
+  {dia:"Terça",nome:"Hyrox Complete — leve",dur:"~40 min",tags:["h"],
+   obj:"Manter padrão motor, baixíssimo volume.",
+   aq:"8 min progressivo.",
+   h:"4 RFT leve:\n• 500 m remo (moderado)\n• 15 KB deadlift (lighter)\n• 80 m farmer carry\n• 12,5 m sled pull leve\nPraticar técnicas de sled pull (só braços / corpo todo / walk-back).",
+   ca:["Tibial 2x15 leve."],de:DESAQ,
+   me:"Sensação · dor.",ob:"Adaptado de PRO 5.12. Tudo moderado."},
+  {dia:"Quarta",nome:"Corrida soltura + mobilidade",dur:"~40 min",tags:["c"],
+   obj:"Pernas leves, sentir-se bem.",
+   aq:"Caminhada 5 min.",
+   c:"CORRIDA: 25–30 min MUITO fácil ('feel good jog'). Pode trocar por bike/remo se preferir poupar a canela. Sem pressão.",
+   f:null,ca:["Tibial 2x15 + mobilidade completa de tornozelo/quadril."],de:DESAQ,
+   me:"Pace fácil · dor.",ob:"Adaptado de PRO 5.12. Recuperação total."},
+  {dia:"Sexta",nome:"Pré-teste leve / Skill",dur:"~35 min",tags:["h","c"],
+   obj:"Ativar para o teste de sábado.",
+   aq:"8 min.",
+   h:"PRIMER (sem fadiga):\n8 x 200 m build-to-sprint (controlado), 1 min desc. — só se canela ≤3/10; senão remo.\n+ 2 sets técnicos de wall ball e sled (leves).",
+   ca:["Tibial 2x15."],de:DESAQ,
+   me:"Sensação · dor.",ob:"Apenas acordar o sistema nervoso. Pare bem antes da fadiga."},
+  {dia:"Sábado",nome:"SIMULAÇÃO HYROX / TESTE FINAL",dur:"~75 min",tags:["h","c"],
+   obj:"Medir o resultado de 12 semanas em formato de prova.",
+   aq:"Aquecimento de prova 12–15 min progressivo + educativos.",
+   h:"SIMULAÇÃO (ordem oficial Hyrox, escale conforme se sentir):\n1) 1.000 m corrida/remo → 2) 1.000 m ski erg\n3) 1.000 m corrida/remo → 4) 50 m sled push\n5) 1.000 m corrida/remo → 6) 50 m sled pull\n7) 1.000 m corrida/remo → 8) 80 m burpee broad jump (ou burpee + step se canela)\n9) 1.000 m corrida/remo → 10) 1.000 m row\n11) 1.000 m corrida/remo → 12) 100 m lunge carregado (sandbag)\n13) 1.000 m corrida/remo → 14) 75/100 wall ball\nCronometre TUDO. Se a canela passar de 3/10, troque corridas por remo e continue.",
+   c:"Embutida na simulação.",
+   ca:["Pós: gelo se necessário + tibial/panturrilha leve + mobilidade."],de:"10 min caminhada + alongamento completo + anote tudo.",
+   me:"Tempo total · split de cada corrida · tempo por estação · dor · COMPARE com benchmarks das semanas 1, 4 e 8.",
+   ob:"FECHAMENTO: você tem agora seu tempo de simulação e o histórico de evolução. Use os splits p/ decidir as estações a melhorar num próximo ciclo. Se for competir, agende a prova ~2–4 semanas após esta simulação."},
+]},
+]};
+
+/* ===================== RENDER ===================== */
+const KEY="hybrid12_gabriel_v1";
+let store=JSON.parse(localStorage.getItem(KEY)||"{}");
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
+function dk(w,d){return "s"+w+"d"+d}
+
+const app=document.getElementById("app");
+
+// phase pills
+const ph=document.getElementById("phases");
+PLANO.phases.forEach(p=>{
+  const el=document.createElement("div");el.className="phase-pill";
+  el.innerHTML=`<b>${p.t.split('·')[0]}</b> · sem ${p.w}`;
+  ph.appendChild(el);
+});
+
+PLANO.weeks.forEach(week=>{
+  const wEl=document.createElement("div");wEl.className="week";wEl.dataset.w=week.n;
+  wEl.innerHTML=`
+    <div class="week-head" onclick="toggleWeek(this)">
+      <div class="wnum">${String(week.n).padStart(2,'0')}</div>
+      <div class="winfo"><div class="wt">${week.titulo}</div><div class="wp">${week.sub}</div></div>
+      <div class="wprog"><span id="wp${week.n}">0/5</span><div class="wbar"><i id="wb${week.n}"></i></div></div>
+      <div class="chev">▾</div>
+    </div>
+    <div class="days" id="days${week.n}"></div>`;
+  app.appendChild(wEl);
+  const dc=wEl.querySelector("#days"+week.n);
+  week.dias.forEach((d,i)=>{
+    const id=dk(week.n,i);
+    const st=store[id]||{};
+    const done=!!st.done;
+    const tags=d.tags.map(t=>`<span class="tag ${t}">${t==='f'?'Força':t==='h'?'Hyrox':'Corrida'}</span>`).join("");
+    const dEl=document.createElement("div");
+    dEl.className="day"+(done?" done":"");dEl.id="day_"+id;
+    let blocks=`<div class="blk obj"><div class="blk-t"><span class="dot obj"></span>Objetivo do dia</div><p>${d.obj}</p></div>`;
+    blocks+=`<div class="blk"><div class="blk-t"><span class="dot aq"></span>Aquecimento</div><p>${d.aq}</p></div>`;
+    if(d.f)blocks+=`<div class="blk"><div class="blk-t"><span class="dot f"></span>Força / Hipertrofia</div><p>${d.f}</p></div>`;
+    if(d.h)blocks+=`<div class="blk"><div class="blk-t"><span class="dot h"></span>Hyrox / Condicionamento</div><p>${d.h}</p></div>`;
+    if(d.c)blocks+=`<div class="blk"><div class="blk-t"><span class="dot c"></span>Corrida</div><p>${d.c}</p></div>`;
+    if(d.ca)blocks+=`<div class="blk"><div class="blk-t"><span class="dot ca"></span>Prevenção canelite</div><ul>${d.ca.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+    blocks+=`<div class="pain-guide"><div class="blk-t"><span class="dot ca"></span>Sinais de alerta</div><p>${PAIN}</p></div>`;
+    blocks+=`<div class="blk"><div class="blk-t"><span class="dot de"></span>Desaquecimento / Mobilidade</div><p>${d.de}</p></div>`;
+    blocks+=`<div class="blk"><div class="blk-t"><span class="dot me"></span>Métricas para registrar</div><p>${d.me}</p></div>`;
+    if(d.ob)blocks+=`<div class="blk"><div class="blk-t"><span class="dot ob"></span>Observações técnicas</div><p>${d.ob}</p></div>`;
+
+    dEl.innerHTML=`
+      <div class="day-head">
+        <div class="chk" onclick="event.stopPropagation();toggleDone('${id}')">✓</div>
+        <div class="dnames" onclick="toggleDay('day_${id}')">
+          <div class="dday">${d.dia}</div><div class="dname">${d.nome}</div>
+          <div class="dtags">${tags}</div>
+        </div>
+        <div class="dmeta" onclick="toggleDay('day_${id}')">
+          <div class="ddur">${d.dur}</div><span class="dchev">▾</span>
+        </div>
+      </div>
+      <div class="dbody">
+        ${blocks}
+        <div class="notes">
+          <div class="notes-t">Meu registro</div>
+          <div class="ngrid">
+            <div class="fld"><label>Carga (kg)</label><input data-f="carga" value="${(st.carga||'').replace(/"/g,'&quot;')}" placeholder="ex: agacho 100"></div>
+            <div class="fld"><label>RPE (0–10)</label><input data-f="rpe" value="${st.rpe||''}" placeholder="ex: 7"></div>
+            <div class="fld"><label>Dor canela (0–10)</label><input data-f="dor" value="${st.dor||''}" placeholder="ex: 2"></div>
+            <div class="fld"><label>Pace / Intensidade</label><input data-f="pace" value="${(st.pace||'').replace(/"/g,'&quot;')}" placeholder="ex: 4:50/km"></div>
+            <div class="fld full"><label>Observações (descanso, tempo total, fadiga)</label><textarea data-f="obs" placeholder="Como foi o treino?">${st.obs||''}</textarea></div>
+          </div>
+          <div class="saved" id="sv_${id}">Salvo ✓</div>
+        </div>
+        <button class="done-btn" onclick="toggleDone('${id}')">${done?'Marcar como não feito':'Concluir treino'}</button>
+      </div>`;
+    dc.appendChild(dEl);
+    dEl.querySelectorAll("[data-f]").forEach(inp=>{
+      inp.addEventListener("input",()=>{
+        store[id]=store[id]||{};
+        store[id][inp.dataset.f]=inp.value;
+        save();flashSaved(id);
+      });
+    });
+  });
+});
+
+function toggleWeek(el){el.parentElement.classList.toggle("open")}
+function toggleDay(id){document.getElementById(id).classList.toggle("open")}
+function toggleDone(id){
+  store[id]=store[id]||{};
+  store[id].done=!store[id].done;
+  save();
+  const d=document.getElementById("day_"+id);
+  d.classList.toggle("done",store[id].done);
+  d.querySelector(".done-btn").textContent=store[id].done?'Marcar como não feito':'Concluir treino';
+  updateProgress();
+}
+let svTimer={};
+function flashSaved(id){
+  const e=document.getElementById("sv_"+id);if(!e)return;
+  e.classList.add("show");clearTimeout(svTimer[id]);
+  svTimer[id]=setTimeout(()=>e.classList.remove("show"),1200);
+}
+function updateProgress(){
+  let total=0,done=0;
+  PLANO.weeks.forEach(week=>{
+    let wd=0;
+    week.dias.forEach((_,i)=>{total++;if((store[dk(week.n,i)]||{}).done){done++;wd++}});
+    const wpEl=document.getElementById("wp"+week.n);
+    const wbEl=document.getElementById("wb"+week.n);
+    if(wpEl)wpEl.innerHTML=`<b>${wd}</b>/5`;
+    if(wbEl)wbEl.style.width=(wd/5*100)+"%";
+  });
+  const pct=Math.round(done/total*100);
+  document.getElementById("gpct").textContent=pct+"%";
+  document.getElementById("gbar").style.width=pct+"%";
+  document.getElementById("fabn").textContent=done+"/"+total;
+}
+function resetAll(){
+  if(confirm("Resetar TODO o progresso e anotações? Não dá pra desfazer.")){
+    store={};save();location.reload();
+  }
+}
+updateProgress();
+// abre a semana 1 por padrão
+const first=document.querySelector(".week");if(first)first.classList.add("open");
+
+function exportData(){
+  const blob=new Blob([JSON.stringify(store,null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="hybrid12_backup_"+new Date().toISOString().slice(0,10)+".json";
+  a.click();URL.revokeObjectURL(a.href);
+}
+function importData(){document.getElementById("importFile").click()}
+function handleImport(input){
+  const file=input.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const data=JSON.parse(e.target.result);
+      if(typeof data!=="object"||data===null)throw new Error();
+      if(confirm("Isso vai substituir todo o progresso atual pelo arquivo importado. Continuar?")){
+        store=data;save();location.reload();
+      }
+    }catch{alert("Arquivo inválido. Use um backup gerado por este app.");}
+    input.value="";
+  };
+  reader.readAsText(file);
+}
+
+// Service Worker
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("service-worker.js")
+      .catch(err=>console.warn("SW:",err));
+  });
+}
+</script>
+</body>
+</html>
